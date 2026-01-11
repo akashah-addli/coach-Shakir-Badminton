@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coach Shakir - Badminton Training</title>
+    <style>
+        /* ===== GLOBAL RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 51, 102, 0.7), rgba(0, 51, 102, 0.8)), 
+                        url('https://i.ibb.co/BVGG1GZw/Whats-App-Image-2026-01-10-at-11-26-28-PM.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #FF6B35;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #FF8C5A;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        /* ===== SECTION COMMON STYLES ===== */
+        section {
+            padding: 80px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #003366;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #FF6B35;
+        }
+
+        /* ===== COACH PROFILE SECTION ===== */
+        .profile-section {
+            background: #f8f9fa;
+        }
+
+        .profile-content {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .profile-image {
+            flex: 0 0 300px;
+            text-align: center;
+        }
+
+        .profile-image img {
+            width: 300px;
+            height: 300px;
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .profile-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .profile-text h3 {
+            font-size: 2rem;
+            color: #003366;
+            margin-bottom: 10px;
+        }
+
+        .profile-text .role {
+            color: #FF6B35;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .profile-text p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .highlight {
+            background: #003366;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .highlight strong {
+            color: #FF6B35;
+        }
+
+        /* ===== ACHIEVEMENTS SECTION ===== */
+        .achievements-section {
+            background: white;
+        }
+
+        .achievement-card {
+            background: #003366;
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0, 51, 102, 0.2);
+        }
+
+        .achievement-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #FF6B35;
+        }
+
+        .achievement-card p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-section {
+            background: linear-gradient(135deg, #003366 0%, #004d99 100%);
+            color: white;
+        }
+
+        .contact-section .section-title {
+            color: white;
+        }
+
+        .contact-section .section-title::after {
+            background: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .contact-info-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-info-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #FF6B35;
+        }
+
+        .contact-info-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .contact-info-card a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info-card a:hover {
+            color: #FF6B35;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #FF6B35;
+        }
+
+        /* ===== SOCIAL MEDIA SECTION ===== */
+        .social-section {
+            background: #f8f9fa;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        /* ===== FOOTER SPONSOR SECTION ===== */
+        .sponsor-footer {
+            background: #003366;
+            padding: 0;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .sponsor-content {
+            position: relative;
+        }
+
+        .sponsor-text {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            font-style: italic;
+            z-index: 10;
+            background: rgba(0, 51, 102, 0.8);
+            padding: 10px 30px;
+            border-radius: 25px;
+            backdrop-filter: blur(5px);
+        }
+
+        .sponsor-logo {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .sponsor-logo:hover {
+            transform: scale(1.02);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: #003366;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: #FF6B35;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        /* ===== FLOATING WHATSAPP BUTTON ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.5);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.7);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 5px 20px rgba(37, 211, 102, 0.5);
+            }
+            50% {
+                box-shadow: 0 5px 30px rgba(37, 211, 102, 0.8);
+            }
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .profile-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-image {
+                flex: 0 0 250px;
+            }
+
+            .profile-image img {
+                width: 250px;
+                height: 250px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 55px;
+                height: 55px;
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Train Badminton with Coach Shakir</h1>
+            <p>Intermediate Badminton Coaching – Club Level Training</p>
+            <a href="#contact" class="btn-primary">Contact Coach</a>
+        </div>
+    </section>
+
+    <!-- COACH PROFILE SECTION -->
+    <section class="profile-section">
+        <div class="container">
+            <h2 class="section-title">Meet Your Coach</h2>
+            <div class="profile-content">
+                <div class="profile-image">
+                    <img src="https://i.ibb.co/21nGQM1X/Whats-App-Image-2026-01-10-at-11-26-27-PM.jpg" alt="Coach Shakir">
+                </div>
+                <div class="profile-text">
+                    <h3>Muhammad Shakir Zufayri bin Suzairi</h3>
+                    <p class="role">Professional Badminton Coach</p>
+                    <p>With 2 years of dedicated coaching experience at the club level, Coach Shakir specializes in training intermediate players who are passionate about elevating their badminton skills.</p>
+                    <p>Based in Kangar at PsBA (Persatuan Badminton Perlis), Coach Shakir brings a player-centered approach to coaching, focusing on technique refinement, tactical awareness, and competitive mindset development.</p>
+                    <div class="highlight">
+                        <p><strong>Training Focus:</strong> Intermediate Players</p>
+                        <p><strong>Experience:</strong> 2 Years Club-Level Coaching</p>
+                        <p><strong>Location:</strong> Kangar, PsBA</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS SECTION -->
+    <section class="achievements-section">
+        <div class="container">
+            <h2 class="section-title">Achievements</h2>
+            <div class="achievement-card">
+                <h3>🏆 Malaysia Junior International Challenge</h3>
+                <p>Competed and represented at the prestigious Malaysia Junior International Challenge, bringing competitive experience and high-level tournament insights to coaching sessions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            
+            <div class="contact-grid">
+                <div class="contact-info-card">
+                    <h3>📱 WhatsApp</h3>
+                    <p><a href="https://wa.me/60199910832">019-991 0832</a></p>
+                </div>
+                <div class="contact-info-card">
+                    <h3>📧 Email</h3>
+                    <p><a href="mailto:zufayri155@gmail.com">zufayri155@gmail.com</a></p>
+                </div>
+                <div class="contact-info-card">
+                    <h3>📍 Training Location</h3>
+                    <p>Kangar, PsBA<br>(Persatuan Badminton Perlis)</p>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3 style="margin-bottom: 25px; font-size: 1.8rem;">Book Training Session</h3>
+                <form action="https://wa.me/60199910832" method="get" target="_blank">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="text" placeholder="Tell me about your badminton experience and training goals..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Book Training Session</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL MEDIA SECTION -->
+    <section class="social-section">
+        <div class="container">
+            <h2 class="section-title" style="color: #003366;">Follow Coach Shakir</h2>
+            <div class="social-links">
+                <a href="https://instagram.com/zhhsar" target="_blank" class="social-link" title="Instagram">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" style="width: 30px; height: 30px;">
+                </a>
+                <a href="https://facebook.com/shakirzufayri" target="_blank" class="social-link" title="Facebook">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook" style="width: 30px; height: 30px;">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPONSOR FOOTER -->
+    <footer class="sponsor-footer">
+        <div class="sponsor-content">
+            <p class="sponsor-text">Proudly Sponsored by</p>
+            <img src="https://i.ibb.co/s9M53XTK/POSTER-ADS-GP-ASS.png" alt="Nike x 100 Plus" class="sponsor-logo">
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/60199910832?text=Hi%20Coach%20Shakir,%20I'm%20interested%20in%20badminton%20training!" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+        💬
+    </a>
+
+    <script>
+        // Smooth scroll enhancement for older browsers
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
